@@ -29,6 +29,12 @@ require("rabbit").setup({                   ---@type Rabbit.Options
 |-|-|-|-|
 | `ignore_opened` | bool | false | If true, this will not list buffers currently open |
 
+### Changelog
+#### v1.1
+- Fixed a bug where you could duplicate entries out of bounds \
+  *I had the right code, just in the wrong spot 🤦*
+#### v1
+- Initial release
 
 [shield]: https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FVoxelPrismatic%2Frabbit.nvim%2Fmain%2Flua%2Frabbit%2Fplugins%2FVERSION.json&query=%24.harpoon&label=Harpoon&labelColor=white&color=yellow
 [harpoon2]: https://github.com/theprimeagen/harpoon/tree/harpoon2
