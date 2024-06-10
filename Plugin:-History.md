@@ -5,7 +5,7 @@ Again, this separates by window, so even in split screen, Rabbit will not confla
 
 Also, when opening a new window, Rabbit will ask if you want to recover the history of the last window closed, just in case if you closed it mistakenly.
 
-### Options
+## Options
 ```lua
 require("rabbit").setup({                   ---@type Rabbit.Options
     plugin_opts = { history = { opts = {    ---@type Rabbit.Plugin.History.Options
@@ -17,7 +17,7 @@ require("rabbit").setup({                   ---@type Rabbit.Options
 |-|-|-|-|
 | `ignore_unlisted` | bool | true | If true, this will not list unlisted buffers, like those from [Oil.nvim][oil] |
 
-### Preview
+## Preview
 
 https://github.com/VoxelPrismatic/rabbit.nvim/assets/45671764/9980a416-8a39-4405-82d9-e3af9afe39ff
 
