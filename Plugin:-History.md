@@ -22,6 +22,12 @@ require("rabbit").setup({                   ---@type Rabbit.Options
 https://github.com/VoxelPrismatic/rabbit.nvim/assets/45671764/9980a416-8a39-4405-82d9-e3af9afe39ff
 
 
+## Changelog
+### v2
+- You can now recover the history of the most recently closed window
+- Added the `ignore_unlisted` option
+### v1
+- Initial release
 
 
 [shield]: https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FVoxelPrismatic%2Frabbit.nvim%2Fmain%2Flua%2Frabbit%2Fplugins%2FVERSION.json&query=%24.history&label=History&labelColor=white&color=yellow
