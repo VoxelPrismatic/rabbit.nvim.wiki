@@ -1,24 +1,316 @@
+> [!NOTE]
+> All typing information is in the [luadoc](/voxelprismatic/rabbit.nvim/tree/main/lua/rabbit/luadoc) folder
+
+# Rabbit API
 ```lua
+---@type Rabbit.Instance
 local rabbit = require("rabbit")
 ```
-# Basic interface
-### Opening Rabbit
-```lua
----@param mode string Plugin name
+
+## Basic Interface
+<details>
+  <summary>rabbit.<b>Window</b>(...)</summary>
+
+```lua 
 rabbit.Window(mode)
 ```
-1. Checks if Rabbit is already open
-   - If true, it will close and return
-2. Create a [new buffer]
-3. [Redraw] window contents
-4. Move cursor if necessary
+Closes Rabbit if it's open. Opens Rabbit if it's closed.
+> **Parameters**<br/>
+> `mode`: string - Plugin name
 
-### Switching modes
+<br/><br/>
+</details>
+
+<details>
+  <summary>rabbit.<b>Switch</b>(...)</summary>
+
 ```lua
----@param mode string Plugin name
----@return Rabbit.Instance For chaining, eg for selections
 rabbit.Switch(mode)
 ```
-1. Closes Rabbit
-2. Calls [`rabbit.Window(mode)`](#opening-rabbit)
+Always opens Rabbit to a particular plugin
+> **Parameters**<br/>
+> `mode`: string - Plugin name
+>
+> **Returns**<br/>
+> `Rabbit.Instance` - For chaining
 
+Example of chaining:
+```lua
+-- Opens the plugin and immediately selects the first entry
+require("rabbit").Switch(...).func.select(1)
+```
+
+<br/><br/>
+</details>
+
+<details>
+  <summary>rabbit.<b>Redraw</b>()</summary>
+
+```lua
+rabbit.Redraw()
+```
+Actually draws contents to the screen
+
+<br/><br/>
+</details>
+
+## Drawing Routine
+<details>
+  <summary>rabbit.<b>ShowMessage</b>(...)</summary>
+
+```lua
+rabbit.ShowMessage(text)
+```
+Clears screen, displays text, and handles wrapping
+> **Parameters**<br/>
+> `text`: string - Message to display
+
+<br/><br/>
+</details>
+
+<details>
+  <summary>rabbit.<b>RelPath</b>(...)</summary>
+
+```lua
+rabbit.RelPath(source, target)
+```
+Generates a relative path object for highlighting
+> **Parameters**<br/>
+> `source`: string - Origin file (where *from*)<br/>
+> `target`: string - Destination file (where *to*)
+>
+> **Returns**<br/>
+> `_.dir` - Directory portion; automatically shortened to fit on screen<br/>
+> `_.name` - File name portion; unchanged
+
+<br/><br/>
+</details>
+
+<details>
+  <summary>rabbit.<b>Legend</b>(...)</summary>
+
+```lua
+rabbit.Legend(mode, line)
+```
+Sets keybinds and draws keymap legend for quick reference
+> **Parameters**<br/>
+> `mode`: *?* string - Plugin name<br/>
+> `line`: *?* integer - Which line to start drawing on
+
+<br/><br/>
+</details>
+
+<details>
+  <summary>rabbit.<b>MakeBuf</b>(...)</summary>
+
+```lua
+rabbit.MakeBuf(mode)
+```
+Creates the buffer and stores context for drawing. Also calls the `RabbitEnter` event.
+> **Parameters**<br/>
+> `mode`: string - Plugin name
+>
+> **Returns**<br/>
+> `_.nr`: integer - Buffer ID<br/>
+> `_.w`: integer - Finalized window width<br/>
+> `_.h`: integer - Finalized window height<br/>
+> `_.fs`: boolean | Spec - Empty line if full screen; `false` if windowed<br/>
+> `_.pos`: integer - Column the cursor should land in
+
+<br/><br/>
+</details>
+
+<details>
+  <summary>rabbit.<b>BufHighlight</b>()</summary>
+
+```lua
+rabbit.BufHighlight()
+```
+Simply highlights the cursor's current line, if the position is a valid selection
+
+<br/><br/>
+</details>
+
+## Plugins & Setup
+<details>
+  <summary>rabbit.<b>setup</b>(...)</summary>
+
+```lua
+rabbit.setup(opts)
+```
+Sets up configuration and loads selected plugins
+> **Parameters**<br/>
+> `opts`: *#* Rabbit.Options - Options table<br/>
+> `opts`: *#* string - Keybind to open Rabbit
+
+<br/><br/>
+</details>
+
+<details>
+  <summary>rabbit.<b>attach</b>(...)</summary>
+
+```lua
+rabbit.attach(plugin)
+```
+Attaches a plugin to Rabbit. 
+
+> **NOTICE**
+> 1. Plugins should never share a name
+> 2. Plugins should never bind an autocmd
+
+> **Parameters**<br/>
+> `plugin`: *#* string - Builtin plugin name<br/>
+> `plugin`: *#* Rabbit.Plugin - Custom plugin table
+
+<br/><br/>
+</details>
+
+<details>
+  <summary>rabbit.<b>make_mem</b>(...)</summary>
+
+```lua
+rabbit.make_mem(name)
+```
+Creates a persistent memory file and returns the filepath
+> **Parameters**<br/>
+> `name`: string - Generally, should be the plugin name
+>
+> **Returns**<br/>
+> `string` - The filepath
+
+<br/><br/>
+</details>
+
+## Event Propagation
+<details>
+  <summary>rabbit.<b>autocmd</b>(...)</summary>
+
+```lua
+rabbit.autocmd(evt)
+```
+Propagates an event to all plugins
+> **Parameters**<br/>
+> `evt`: NvimEvent - The event to propagate
+
+<br/><br/>
+</details>
+
+<details>
+  <summary>rabbit.<b>ensure_listing</b>(...)</summary>
+
+```lua
+rabbit.ensure_listing(winid)
+```
+Creates an associated listing for a particular window in all plugins, so
+the plugin doesn't have to do it manually.
+> **Parameters**<br/>
+> `winid`: integer - Window ID
+
+<br/><br/>
+</details>
+
+# Set API
+```lua
+local set = require("rabbit.plugins.util")
+```
+## Set/Array
+<details>
+  <summary>set.<b>index</b>(...)</summary>
+
+```lua
+set.index(t, e)
+```
+Finds the first index of an entry in the table
+> **Parameters**<br/>
+> `t`: table\<int, E\> - The "array" of elements<br/>
+> `e`: E - The element to locate
+>
+> **Returns**<br/>
+> `integer` - The index of the entry
+> `nil` - When the entry was not found
+
+<br/><br/>
+</details>
+
+<details>
+  <summary>set.<b>sub</b>(...)</summary>
+
+```lua
+set.sub(t, e)
+```
+Removes all instances of an entry in the table
+> **Parameters**<br/>
+> `t`: table\<int, E\> - The "array" of elements<br/>
+> `e`: E - The element to remove
+>
+> **Returns**<br/>
+> `boolean` - Whether or not anything was removed
+
+<br/><br/>
+</details>
+
+<details>
+  <summary>set.<b>add</b>(...)</summary>
+
+```lua
+set.add(t, e)
+```
+Removes all instances of an entry in the table, and adds a new one
+as the first element
+> **Parameters**<br/>
+> `t`: table\<int, E\> - The "array" of elements<br/>
+> `e`: E - The element to add
+
+<br/><br/>
+</details>
+
+## Files & Memory
+<details>
+  <summary>set.<b>read</b>(...)</summary>
+
+```lua
+set.read(s)
+```
+Reads a JSON file and returns the table; returns an empty table if the file doesn't exist
+> **Parameters**<br/>
+> `s`: string - The filename to load
+>
+> **Returns**<br/>
+> `table` - The parsed JSON object
+
+<br/><br/>
+</details>
+
+<details>
+  <summary>set.<b>save</b>(...)</summary>
+
+```lua
+set.save(s, tbl)
+```
+Saves a table to a file as JSON
+> **Parameters**<br/>
+> `s`: string - The filename to write<br/>
+> `tbl`: table - The table to save as JSON
+> 
+> **Returns**<br/>
+> `boolean` - Whether or not the save was successful
+
+<br/><br/>
+</details>
+
+<details>
+  <summary>set.<b>clean</b>(...)</summary>
+
+```lua
+set.clean(tbl)
+```
+Cleans a listing table to remove any deleted files
+> **Parameters**<br/>
+> `tbl`: *#* table<int, str> - An array of filenames<br/>
+> `tbl`: *#* table<str, any> - A dictionary of filename:any objects
+>
+> **Returns**<br/>
+> `table` - The cleaned table
+
+<br/><br/>
+</details>
