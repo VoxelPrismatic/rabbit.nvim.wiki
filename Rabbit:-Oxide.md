@@ -13,6 +13,7 @@ require("rabbit").setup({                   ---@type Rabbit.Options
 })
 ```
 | field | type | default | description |
+|-|-|-|-|
 | maxage | integer | 1000 | Like Zoxide's aging algorithm |
 | ignore_opened | boolean | true | Do not list currently open buffers |
 
