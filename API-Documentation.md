@@ -209,6 +209,26 @@ the plugin doesn't have to do it manually.
 <br/><br/>
 </details>
 
+# Input API
+```lua
+local input = require("rabbit.input")
+```
+## Free input
+<details>
+  <summary>input.<b>prompt</b>(...)</summary>
+
+```lua
+input.prompt(title, callback, check)
+```
+Finds the first index of an entry in the table
+> **Parameters**<br/>
+> `title`: string - The question/prompt input<br/>
+> `callback`: fun(str) - Callback for when the input is accepted. The parameter is the input string<br/>
+> `check`: *?* fun(str): bool - Check function to verify input. Returns `false` on invalid input
+
+<br/><br/>
+</details>
+
 # Set API
 ```lua
 local set = require("rabbit.plugins.util")
