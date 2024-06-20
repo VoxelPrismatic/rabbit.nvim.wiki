@@ -36,6 +36,8 @@ require("rabbit").setup({                   ---@type Rabbit.Options
 
 
 ## Changelog
+### v2
+- Now supports collections, so you can make folders inside of harpoon for subprojects
 ### v1.1
 - Fixed a bug where you could duplicate entries out of bounds \
   *I had the right code, just in the wrong spot 🤦*
