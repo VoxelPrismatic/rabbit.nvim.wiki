@@ -181,6 +181,23 @@ Creates a persistent memory file and returns the filepath
 <br/><br/>
 </details>
 
+<details>
+    <summary>rabbit.func<b>[...]</b></summary>
+
+Each plugin has its own implementation of these functions. The only default ones are the following:
+- rabbit.func.**select**(ln)
+  - Selects the current entry
+- rabbit.func.**close**()
+  - Closes the Rabbit window
+> **Parameters:**<br/>
+> `ln`: integer - The current line number (not bounded)
+
+**IMPORTANT:** Double-check the plugin-specific API documentation, as it may override the default functionality.
+For example, `harpoon.func.select(...)` will check if the current entry is a collection. If not, it will revert to the default `rabbit.func.select(...)`
+
+<br/><br/>
+</details>
+
 ## Event Propagation
 <details>
   <summary>rabbit.<b>autocmd</b>(...)</summary>
