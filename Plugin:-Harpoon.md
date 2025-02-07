@@ -35,6 +35,7 @@ require("rabbit").setup({                   ---@type Rabbit.Options
 | field | type | default | description |
 |-|-|-|-|
 | `ignore_opened` | bool | false | If true, this will not list buffers currently open |
+| `path_key` | `function()` -> `string` | `require("rabbit").opts.path_key` | Scope directory (eg for git root) |
 
 <br/><br/>
 
