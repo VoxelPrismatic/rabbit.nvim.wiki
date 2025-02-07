@@ -119,6 +119,9 @@ Selects the current entry. It will open the collection or file.
 <br/><br/>
 
 # Changelog
+### v3
+- Fixed a bug where switching the cwd would attempt to follow the path of the previous cwd and break
+- Added a `path_key` option, which will allow you to scope the cwd to anything you like (eg git root)
 ### v2
 - Now supports collections, so you can make folders inside of harpoon for subprojects
 ### v1.1
