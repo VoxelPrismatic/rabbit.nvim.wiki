@@ -14,16 +14,19 @@ require("rabbit").setup({                   ---@type Rabbit.Options
 ```
 | field | type | default | description |
 |-|-|-|-|
-| maxage | integer | 1000 | Like Zoxide's aging algorithm |
-| ignore_opened | boolean | true | Do not list currently open buffers |
+| `maxage` | `integer` | 1000 | Like Zoxide's aging algorithm |
+| `ignore_opened` | `boolean` | true | Do not list currently open buffers |
+| `path_key` | `function()` -> `string` | `require("rabbit").opts.path_key` | Scope directory (eg for git root) |
 
 # Preview
 ![image](https://github.com/VoxelPrismatic/rabbit.nvim/assets/45671764/c57520ae-a5fa-495d-8389-1f48f3169c63)
 
 
 # Changelog
+### v4
+- Added `path_key` which will allow you to scope the cwd to the git root folder (or anything else)
 ### v3
-- Added ignore_opened option
+- Added `ignore_opened` option
 - No longer redraws the entire window upon delete
 - Switched storage to dir:file instead of file:dir
 
