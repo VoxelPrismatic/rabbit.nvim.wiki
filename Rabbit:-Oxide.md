@@ -1,10 +1,11 @@
-## Description
+# Description
 
 The ![version shield][shield] Rabbit tracks all buffers that you have ever visited in the current directory, and orders them
 similar to [zoxide](https://github.com/ajeetdsouza/zoxide). 
 
+<br><br>
 
-### Options
+# Options
 ```lua
 require("rabbit").setup({                   ---@type Rabbit.Options
     plugin_opts = { oxide = { opts = {      ---@type Rabbit.Plugin.Oxide.Options
@@ -16,25 +17,46 @@ require("rabbit").setup({                   ---@type Rabbit.Options
 |-|-|-|-|
 | `maxage` | `integer` | 1000 | Like Zoxide's aging algorithm |
 | `ignore_opened` | `boolean` | true | Do not list currently open buffers |
-| `path_key` | `function()` -> `string` | `require("rabbit").opts.path_key` | Scope directory (eg for git root) |
+| `path_key` | `str` \| `func():str` | *nil* | Scope directory, [wiki][path_key] |
+
+[path_key]: https://github.com/VoxelPrismatic/rabbit.nvim/wiki/Custom-Path-Key
+
+<br><br>
 
 # Preview
 ![image](https://github.com/VoxelPrismatic/rabbit.nvim/assets/45671764/c57520ae-a5fa-495d-8389-1f48f3169c63)
 
+<br><br>
 
 # Changelog
-### v4
-- Added `path_key` which will allow you to scope the cwd to the git root folder (or anything else)
-### v3
-- Added `ignore_opened` option
-- No longer redraws the entire window upon delete
-- Switched storage to dir:file instead of file:dir
+<ul>
+  <li><details><summary><b>v4a</b></summary><ul>
+    <li>A few optimizations to take advantage of new features</li>
+  </ul></details</li>
 
-### v2
-- Separates by current working directory
+  <li><details><summary><b>v4</b></summary><ul>
+    <li>
 
-### v1
-- Initial verson
+Added the `path_key` option, see [wiki][path_key] for details
+
+</li>
+  </ul></details</li>
+
+  <li><details><summary><b>v3</b></summary><ul>
+    <li>Added the <code>ignore_opened</code> option</li>
+    <li>No longer redraws the entire window upon delete</li>
+    <li>Switched storage to dir:file instead of file:dir <i>This will clear upon migration</i></li>
+  </ul></details</li>
+
+  <li><details><summary><b>v2</b></summary><ul>
+    <li>Now separates by current working directory</li>
+  </ul></details</li>
+
+  <li><details><summary><b>v1</b></summary><ul>
+    <li>Initial release</li>
+  </ul></details</li>
+</ul>
+
 
 
 
