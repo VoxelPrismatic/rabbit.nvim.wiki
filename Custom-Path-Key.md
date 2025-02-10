@@ -3,10 +3,13 @@ Rabbit allows you to create a custom `path_key` function should you choose to sc
 
 By default, all plugins defer to the Rabbit path key function, which, by default, is `vim.fn.getcwd()`
 
-### Where you can use path keys
+<br><br>
+## Where you can use path keys
 Path keys can be set either globally (in Rabbit config) or per plugin, allowing you to, say, reopen previously closed buffers from the last session in your submodule, but harpoon will always scope to the parent git folder.
 
-### How to set path keys
+<br><br>
+
+## How to set path keys
 A `path_key` can be either a string, or a function that returns a string. This function will accept no arguments.
 
 ```lua
@@ -75,9 +78,10 @@ return { ---@type LazyPluginSpec
 }
 ```
 
-### Debugging
-Internally, Rabbit calls `rabbit.func.path_key()`, which tests available path keys, and returns `vim.fn.getcwd()` 
-if none are available. 
+<br><br>
+
+## Debugging
+Internally, Rabbit calls `rabbit.path_key()`, which tests available path keys, and returns `vim.fn.getcwd()` if none are available. 
 
 It also sets:
 - `rabbit.flags.path_key`
@@ -89,7 +93,7 @@ It also sets:
     - `"fallback"` - The default `vim.fn.getcwd()`
       - `fallback` is only ever used if the user-defined `path_key` functions/strings are not functions or strings. If your function returns the same value as `vim.fn.getcwd()`, it will still say `plugin:func` or `global:func`.
 - `rabbit.flags.last_path`
-  - Value returned from the last `rabbit.func.path_key()` call
+  - Value returned from the last `rabbit.path_key()` call
 
 When developing your own `path_key` function, you may also use the `path_debug` flag:
 ```lua
