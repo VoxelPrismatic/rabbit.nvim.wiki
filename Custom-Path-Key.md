@@ -92,7 +92,7 @@ return { ---@type LazyPluginSpec
 ```
 
 ### Debugging
-Internally, Rabbit calls `rabbit.path_key_fallback()`, which tests available path keys, and returns `vim.fn.getcwd()` 
+Internally, Rabbit calls `rabbit.func.path_key()`, which tests available path keys, and returns `vim.fn.getcwd()` 
 if none are available. 
 
 It also sets:
@@ -105,7 +105,7 @@ It also sets:
     - `"fallback"` - The default `vim.fn.getcwd()`
       - `fallback` is only ever used if the user-defined `path_key` functions/strings are not functions or strings. If your function returns the same value as `vim.fn.getcwd()`, it will still say `plugin:func` or `global:func`.
 - `rabbit.flags.last_path`
-  - Value returned from the last `rabbit.path_key_fallback()` call
+  - Value returned from the last `rabbit.func.path_key()` call
 
 When developing your own `path_key` function, you may also use the `path_debug` flag:
 ```lua
