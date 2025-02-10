@@ -120,7 +120,7 @@ Selects the current entry. It will open the collection or file.
 
 <details>
   <summary>
-    <h3>Changelog</h3>
+    <h1>Changelog</h1>
   </summary>
   <ul>
     <li><details><summary><b>v3b</b></summary>
