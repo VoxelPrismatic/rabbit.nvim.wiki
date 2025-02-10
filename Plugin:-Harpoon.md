@@ -35,7 +35,9 @@ require("rabbit").setup({                   ---@type Rabbit.Options
 | field | type | default | description |
 |-|-|-|-|
 | `ignore_opened` | bool | false | If true, this will not list buffers currently open |
-| `path_key` | `function()` -> `string` | `require("rabbit").opts.path_key` | Scope directory (eg for git root) |
+| `path_key` | `str` \| `func():str` | *nil* | Scoped directory, [wiki][path_key] |
+
+[path_key]: https://github.com/VoxelPrismatic/rabbit.nvim/wiki/Custom-Path-Key
 
 <br/><br/>
 
@@ -131,7 +133,11 @@ Selects the current entry. It will open the collection or file.
 
   <li><details><summary><b>v3</b></summary><ul>
     <li>Fixed a bug where switching the cwd would attempt to follow the path of the previous cwd and break</li>
-    <li>Added a <code>path_key</code> option, which will allow you to scope the cwd to anything you like (eg git root)</li>
+    <li>
+
+Added a `path_key` option, see [wiki][path_key] for details
+
+</li>
   </ul></details></li>
 
   <li><details><summary><b>v2</b></summary><ul>
