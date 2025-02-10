@@ -118,40 +118,37 @@ Selects the current entry. It will open the collection or file.
 
 <br/><br/>
 
-<details>
-  <summary>
-    <h1>Changelog</h1>
-  </summary>
-  <ul>
-    <li><details><summary><b>v3b</b></summary>
-      <ul><li>Action keys (1-9) now work properly when selecting a collection</li></ul>
-    </details></li>
-    <li><details><summary><b>v3a</b></summary>
-      <ul>
-        <li>A few optimizations to take advantage of new Rabbit features</li>
-        <li>Fixed a bug where switching the <code>path_key</code>'s output would break</li>
-      </ul>
-    </details></li>
-    <li><details><summary><b>v3</b></summary>
-      <ul>
-        <li>Fixed a bug where switching the cwd would attempt to follow the path of the previous cwd and break</li>
-        <li>Added a <code>path_key</code> option, which will allow you to scope the cwd to anything you like (eg git root)</li>
-      </ul>
-    </details></li>
-    <li><details><summary><b>v2</b></summary>
-      <ul><li>Now supports collections, so you can make folders inside of harpoon for subprojects</li></ul>
-    </details></li>
-    <li><details><summary><b>v1a</b></summary>
-      <ul><li>
-        Fixed a bug where you could duplicate entries out of bounds<br>
-        <i>I had the right code, just in the wrong spot 🤦</i>
-      </li></ul>
-    </details></li>
-    <li><details><summary><b>v1</b></summary>
-      <ul><li>Initial release</li></ul>
-    </details></li>
-  </ul>
-</details>
+# Changelog
+<ul>
+  <li><details><summary><b>v3b</b></summary><ul>
+    <li>Action keys (1-9) now work properly when selecting a collection</li>
+  </ul></details></li>
+
+  <li><details><summary><b>v3a</b></summary><ul>
+      <li>A few optimizations to take advantage of new Rabbit features</li>
+      <li>Fixed a bug where switching the <code>path_key</code>'s output would break</li>
+  </ul></details></li>
+
+  <li><details><summary><b>v3</b></summary><ul>
+    <li>Fixed a bug where switching the cwd would attempt to follow the path of the previous cwd and break</li>
+    <li>Added a <code>path_key</code> option, which will allow you to scope the cwd to anything you like (eg git root)</li>
+  </ul></details></li>
+
+  <li><details><summary><b>v2</b></summary><ul>
+    <li>Now supports collections, so you can make folders inside of harpoon for subprojects</li>
+  </ul></details></li>
+
+  <li><details><summary><b>v1a</b></summary><ul>
+    <li>
+      Fixed a bug where you could duplicate entries out of bounds<br>
+      <i>I had the right code, just in the wrong spot 🤦</i>
+    </li>
+  </ul></details></li>
+
+  <li><details><summary><b>v1</b></summary><ul>
+    <li>Initial release</li>
+  </ul></details></li>
+</ul>
 
 [shield]: https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FVoxelPrismatic%2Frabbit.nvim%2Fmain%2Flua%2Frabbit%2Fplugins%2FVERSION.json&query=%24.harpoon&label=Harpoon&labelColor=white&color=yellow
 [harpoon2]: https://github.com/theprimeagen/harpoon/tree/harpoon2
