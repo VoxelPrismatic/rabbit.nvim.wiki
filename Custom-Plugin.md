@@ -138,4 +138,4 @@ The key, `any` is normally the window ID, although there is nothing stopping you
 Just note that `0` is the default. If set, it is always shown.
 
 ## Additional Notes
-The `RabbitEnter` event provides the user's scoped directory for you. It is recommended that you cache this (as `Plugin._dir` or something) or call `require("rabbit").path_key_fallback()` if necessary.
+The `RabbitEnter` event provides the user's scoped directory for you. It is recommended that you cache this (as `Plugin._dir` or something) or call `require("rabbit").func.path_key()` if necessary.
