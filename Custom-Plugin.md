@@ -215,6 +215,6 @@ The key, `any` is normally the window ID, although there is nothing stopping you
 
 <details><summary><h2>Additional Notes</h2></summary>
 
-The `RabbitEnter` event provides the user's scoped directory for you. It is recommended that you cache this (as `Plugin._dir` or something) or call `require("rabbit").func.path_key()` if necessary.
+The `RabbitEnter` event provides the user's scoped directory for you. It is recommended that you cache this (as `Plugin._dir` or something) or call `require("rabbit").path_key()` if necessary.
 
 </details>
