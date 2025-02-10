@@ -54,6 +54,8 @@ Actually draws contents to the screen
 <br/><br/>
 </details>
 
+<br><br>
+
 ## Drawing Routine
 <details>
   <summary>rabbit.<b>ShowMessage</b>(...)</summary>
@@ -131,6 +133,8 @@ Simply highlights the cursor's current line, if the position is a valid selectio
 <br/><br/>
 </details>
 
+<br><br>
+
 ## Plugins & Setup
 <details>
   <summary>rabbit.<b>setup</b>(...)</summary>
@@ -198,6 +202,8 @@ For example, `harpoon.func.select(...)` will check if the current entry is a col
 <br/><br/>
 </details>
 
+<br><br>
+
 ## Event Propagation
 <details>
   <summary>rabbit.<b>autocmd</b>(...)</summary>
@@ -226,6 +232,28 @@ the plugin doesn't have to do it manually.
 <br/><br/>
 </details>
 
+<details>
+  <summary>rabbit.<b>path_key</b>(...)</summary>
+
+```lua
+rabbit.path_key(plugin)
+```
+Returns the [path key](https://github.com/VoxelPrismatic/rabbit.nvim/wiki/Custom-Path-Key) that the plugin will use.
+> **Parameters**<br>
+> `plugin`: Rabbit.Plugin? - The target plugin. If `nil`, it will fallback to `rabbit.ctx.plugin`
+>
+> **Returns**<br>
+> `string` - The filepath
+
+<br><br>
+</details>
+
+<br><br>
+
+<hr>
+
+<br><br>
+
 # Input API
 ```lua
 local input = require("rabbit.input")
@@ -245,6 +273,12 @@ Finds the first index of an entry in the table
 
 <br/><br/>
 </details>
+
+<br><br>
+
+<hr>
+
+<br><br>
 
 # Set API
 ```lua
@@ -300,6 +334,8 @@ as the first element
 
 <br/><br/>
 </details>
+
+<br><br>
 
 ## Files & Memory
 <details>
