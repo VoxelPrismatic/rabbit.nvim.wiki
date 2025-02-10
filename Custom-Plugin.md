@@ -105,7 +105,7 @@ local RabbitEnterEvent = {
     file = vim.fn.expand("%:p"),
 
     -- The currently scoped directory, as defined by the user's `path_key` preferences
-    match = rabbit.path_key_fallback()
+    match = rabbit.func.path_key()
 }
 ```
 This event is created simply for your convenience. Eg, if you need to take the scoped directory (`evt.match` path key) to set up
