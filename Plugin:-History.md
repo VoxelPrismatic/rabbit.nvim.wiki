@@ -23,6 +23,8 @@ https://github.com/VoxelPrismatic/rabbit.nvim/assets/45671764/9980a416-8a39-4405
 
 
 ## Changelog
+### v3
+- A few optimizations to take advantage of new features
 ### v2
 - You can now recover the history of the most recently closed window
 - Added the `ignore_unlisted` option
