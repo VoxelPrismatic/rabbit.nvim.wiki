@@ -14,43 +14,27 @@ A `path_key` can be either a string, or a function that returns a string. This f
 
 local git_cache = {}
 local function git_path_key()
-    -- This only works on unix-like environments. Sorry, Windows users
     require("rabbit").flags.path_debug = ""
     local path = vim.fn.getcwd()
-    local res = git_cache[path]
-    if res ~= nil then
-        return res
+    if git_cache[path] ~= nil then
+        return git_cache[path]
     end
 
-    local parts = {}
-    for part in string.gmatch(path, "([^/]+)") do
-        table.insert(parts, part)
+    local git = io.popen("git rev-parse --show-toplevel 2> /dev/null")
+    if git == nil then
+        error("Could not popen")
     end
 
-    while #parts > 0 do
-        local git_path = "/"
-        for _, part in ipairs(parts) do
-            git_path = git_path .. part .. "/"
-        end
+    local lines = {}
+    for line in git:lines() do
+        lines[#lines + 1] = line
+    end
 
-        local find = io.popen("find " .. git_path .. ".git -maxdepth 0 -type d 2> /dev/null")
-        if find == nil then
-            error("Could not popen")
-        end
+    git:close()
 
-        local lines = {}
-        for line in find:lines() do
-            lines[#lines + 1] = line
-        end
-
-        find:close()
-
-        if #lines > 0 then
-            git_cache[path] = git_path
-            return git_path
-        end
-
-        table.remove(parts, #parts)
+    if #lines > 0 then
+        git_cache[path] = lines[1]
+        return lines[1]
     end
 
     require("rabbit").flags.path_debug = "No git directory found"
