@@ -88,8 +88,28 @@ end
 `BufEnter` is a valid Neovim event. The only difference is that Rabbit will add the `winid` parameter
 for your convenience
 
-There is also a `RabbitEnter` event, but it only accepts the `winid` parameter. It is called before 
-the window is drawn in case you need to initialize a listing for viewing.
+### RabbitEnter
+This event is thrown whenever your plugin is opened. It's a mock event structured like other Neovim events:
+```lua
+local RabbitEnterEvent = {
+    -- The currently active buffer ID
+    buf = rabbit.user.buf,
+
+    -- Event type
+    event = "RabbitEnter",
+
+    -- The currently active window ID
+    id = rabbit.user.win,
+
+    -- The currently active buffer's filename
+    file = vim.fn.expand("%:p"),
+
+    -- The currently scoped directory, as defined by the user's `path_key` preferences
+    match = rabbit.path_key_fallback()
+}
+```
+This event is created simply for your convenience. Eg, if you need to take the scoped directory (`evt.match` path key) to set up
+any listings, like harpoon.
 
 ## Rabbit Listing spec
 ```lua
@@ -116,3 +136,6 @@ the window is drawn in case you need to initialize a listing for viewing.
 ```
 The key, `any` is normally the window ID, although there is nothing stopping you from creating custom listings.
 Just note that `0` is the default. If set, it is always shown.
+
+## Additional Notes
+The `RabbitEnter` event provides the user's scoped directory for you. It is recommended that you cache this (as `Plugin._dir` or something) or call `require("rabbit").path_key_fallback()` if necessary.
