@@ -20,9 +20,12 @@
 | `listing` | [list spec](#rabbit-listing-spec) | `{}` | Listing details |
 | `init` | fun(p: Rabbit.Plugin) | `function(_) end` | Init function, for whatever you need |
 
-See [builtin plugins](/voxelprismatic/rabbit.nvim/tree/main/lua/rabbit/plugins) for a few examples
+See [builtin plugins](/voxelprismatic/rabbit.nvim/tree/master/lua/rabbit/plugins) for a few examples
 
-## Rabbit Keys Spec
+<br><br>
+
+<details><summary><h2>Rabbit Keys Spec</h2></summary>
+
 ```lua
 ---@class Rabbit.Plugin.Keymap
 ---@field select? string[] Keys to select the current entry
@@ -41,7 +44,12 @@ The key, eg `select` or `quit` should be defined in `plugin.func` or `rabbit.fun
 
 If the user has any keybinds set for a particular function, they take priority over these.
 
-## Rabbit Func Spec
+<br><br>
+
+</details>
+
+<details><summary><h2>Rabbit Func Spec</h2></summary>
+
 ```lua
 ---@class Rabbit.Plugin.Functions
 ---@field select? fun(ln: integer) Select the current entry
@@ -69,12 +77,18 @@ Default function names:
 
 Any functions defined in your plugin will overwrite the default ones provided by Rabbit
 
-## Rabbit Evt Spec
+<br><br>
+
+</details>
+
+<details><summary><h2>Rabbit Evt Spec</h2></summary>
+
 ```lua
 ---@class Rabbit.Plugin.Event
 ---@field BufEnter? fun(evt: NvimEvent, winid: integer) Autocmd on BufEnter
 ---@field BufDelete? fun(evt: NvimEvent, winid: integer) Autocmd on BufDelete
----@field RabbitEnter? fun(winid: integer) Called whenever Rabbit is opened
+---@field RabbitEnter? fun(evt: NvimEvent, winid: integer) Called whenever Rabbit is opened
+---@field RabbitInvalid? fun(evt: NvimEvent, winid: integer) Called whenever an entry should be discarded
 ---@field [string] fun(evt: NvimEvent, winid: integer) Extra autocmd
 ```
 ```lua
@@ -88,10 +102,17 @@ end
 `BufEnter` is a valid Neovim event. The only difference is that Rabbit will add the `winid` parameter
 for your convenience
 
-### RabbitEnter
-This event is thrown whenever your plugin is opened. It's a mock event structured like other Neovim events:
+<details><summary><h3>Rabbit Events</h3></summary>
+
+These are all mock events, meaning they are structured like other Neovim events.
+
+<ul>
+<li><details><summary><h4>RabbitEnter</h4></summary>
+
+This event is thrown whenever your plugin is opened. Use it whenever you need to set up additional or persistent listings, like in Harpoon.
+
 ```lua
-local RabbitEnterEvent = {
+local RabbitEnter = { ---@type Rabbit.Event.Enter
     -- The currently active buffer ID
     buf = rabbit.user.buf,
 
@@ -108,10 +129,64 @@ local RabbitEnterEvent = {
     match = rabbit.func.path_key()
 }
 ```
-This event is created simply for your convenience. Eg, if you need to take the scoped directory (`evt.match` path key) to set up
-any listings, like harpoon.
 
-## Rabbit Listing spec
+</details></li>
+
+<li><details><summary><h4>RabbitInvalid</h4></summary>
+
+This event is thrown whenever a buffer or filename is found to be invalid. Eg, a buffer was closed, or a file was deleted. Use it to delete from any listings. `rabbit.ctx.listing` will reflect the final listing shown to the user.
+
+```lua
+local RabbitInvalid = { ---@type Rabbit.Event.Invalid
+    -- Currently active buffer ID
+    buf = rabbit.user.buf,
+
+    -- Event type
+    event = "RabbitInvalid",
+
+    -- Currently active window ID
+    id = rabbit.user.win,
+
+    -- Target Bufnr (as string) or filename
+    file = "15" | "/home/user/git/repo/deleted.txt",
+
+    -- How to parse the file property above
+    match = "bufnr" | "filename"
+}
+```
+
+</details></li>
+
+<li><details><summary><h4>RabbitFileRename</h4></summary>
+
+This is called in place of Neovim's existing `BufFilePre` and `BufFilePost` events. Use it to rename any filenames in your listings, <b>especially</b> persistent ones. Please don't hesitate to listen to this event instead of `BufFilePre` and `BufFilePost`. *Keep in mind, no events will be thrown if anything is renamed outside of Neovim.*
+
+```lua
+local RabbitFileRename = { ---@type Rabbit.Event.FileRename
+    -- Affected buffer ID
+    buf = (BufFilePost).buf,
+
+    -- Event type
+    event = "RabbitFileRename",
+
+    -- NEW filename
+    file = (BufFilePost).file,
+
+    -- Current window ID
+    id = rabbit.user.win,
+
+    -- OLD filename
+    match = (BufFilePre).file
+}
+```
+
+</ul></details>
+
+<br><br>
+</details>
+
+<details><summary><h2>Rabbit Listing spec</h2></summary>
+
 ```lua
 ---@class Rabbit.Plugin.Listing
 ---@field [0] Rabbit.Plugin.Listing.Window Listing shown to the user
@@ -134,8 +209,12 @@ any listings, like harpoon.
 ---@field age integer The last time the file was accessed
 ---@field count integer The total number of times this file was accessed
 ```
-The key, `any` is normally the window ID, although there is nothing stopping you from creating custom listings.
-Just note that `0` is the default. If set, it is always shown.
+The key, `any` is normally the window ID, although there is nothing stopping you from creating custom listings. Just note that `0` is the default. If set, it is always shown.
 
-## Additional Notes
+</details>
+
+<details><summary><h2>Additional Notes</h2></summary>
+
 The `RabbitEnter` event provides the user's scoped directory for you. It is recommended that you cache this (as `Plugin._dir` or something) or call `require("rabbit").func.path_key()` if necessary.
+
+</details>
