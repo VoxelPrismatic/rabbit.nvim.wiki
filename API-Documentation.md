@@ -140,13 +140,12 @@ Simply highlights the cursor's current line, if the position is a valid selectio
   <summary>rabbit.<b>setup</b>(...)</summary>
 
 ```lua
-rabbit.setup(opts, default)
+rabbit.setup(opts)
 ```
 Sets up configuration and loads selected plugins
 > **Parameters**<br/>
 > `opts`: *#* Rabbit.Options - Options table<br/>
 > `opts`: *#* string - Keybind to open Rabbit
-> `default`: boolean? - If true, this will be the new default plugin (plugin that's opened first)
 
 <br/><br/>
 </details>
@@ -155,7 +154,7 @@ Sets up configuration and loads selected plugins
   <summary>rabbit.<b>attach</b>(...)</summary>
 
 ```lua
-rabbit.attach(plugin)
+rabbit.attach(plugin, default)
 ```
 Attaches a plugin to Rabbit. 
 
@@ -165,7 +164,8 @@ Attaches a plugin to Rabbit.
 
 > **Parameters**<br/>
 > `plugin`: *#* string - Builtin plugin name<br/>
-> `plugin`: *#* Rabbit.Plugin - Custom plugin table
+> `plugin`: *#* Rabbit.Plugin - Custom plugin table<br>
+> `default`: boolean? - If true, this will be the new default plugin (plugin that's opened first)
 
 <br/><br/>
 </details>
@@ -381,7 +381,7 @@ set.clean(tbl, only_children)
 Cleans a listing table to remove any deleted files
 > **Parameters**<br/>
 > `tbl`: *#* table<int, str> - An array of filenames<br/>
-> `tbl`: *#* table<str, any> - A dictionary of filename:any objects
+> `tbl`: *#* table<str, any> - A dictionary of filename:any objects<br>
 > `only_children`: boolean? - If true, then the first set of keys will NOT be touched. Useful for custom path_key functions
 >
 > **Returns**<br/>
