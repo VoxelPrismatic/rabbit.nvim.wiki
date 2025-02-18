@@ -140,12 +140,13 @@ Simply highlights the cursor's current line, if the position is a valid selectio
   <summary>rabbit.<b>setup</b>(...)</summary>
 
 ```lua
-rabbit.setup(opts)
+rabbit.setup(opts, default)
 ```
 Sets up configuration and loads selected plugins
 > **Parameters**<br/>
 > `opts`: *#* Rabbit.Options - Options table<br/>
 > `opts`: *#* string - Keybind to open Rabbit
+> `default`: boolean? - If true, this will be the new default plugin (plugin that's opened first)
 
 <br/><br/>
 </details>
@@ -375,15 +376,27 @@ Saves a table to a file as JSON
   <summary>set.<b>clean</b>(...)</summary>
 
 ```lua
-set.clean(tbl)
+set.clean(tbl, only_children)
 ```
 Cleans a listing table to remove any deleted files
 > **Parameters**<br/>
 > `tbl`: *#* table<int, str> - An array of filenames<br/>
 > `tbl`: *#* table<str, any> - A dictionary of filename:any objects
+> `only_children`: boolean? - If true, then the first set of keys will NOT be touched. Useful for custom path_key functions
 >
 > **Returns**<br/>
 > `table` - The cleaned table
 
 <br/><br/>
 </details>
+
+<br><br><hr><br><br>
+
+# Internal flags
+| scope | flag | type | description |
+|-|-|-|-|
+| Rabbit | `path_key` | str | These are set from the last `RabbitEnter` event<br><table><tr><th>value</th><th>description</th></tr><tr><td><code>unset</code></td><td>Rabbit has not been called yet</td></tr><tr><td><code>plugin:func</code></td><td>Custom path key <b>function</b> set at the plugin level</td></tr><tr><td><code>plugin:str</code></td><td>Custom path key <b>string</b> set at the plugin level</td></tr><tr><td><code>global:func</code></td><td>Custom path key <b>function</b> set at the global (Rabbit) level</td></tr><tr><td><code>global:str</code></td><td>Custom path key <b>string</b> set at the global (Rabbit) level</td></tr><tr><td><code>fallback</code></td><td>No custom path key function has been set</td></tr></table> |
+| Rabbit | `last_path` | str | The path value from the last `RabbitEnter` event |
+| Rabbit | `path_debug` | str | For developer use only. Rabbit will never touch this. |
+| Plugin.sys | `path_key` | bool | If set, then this plugin uses a custom `path_key` function or string.<br>Use with the set.clean function: <code>set.clean(tbl, p.flags.sys.path_key)</code><br><br>*note: this is only set upon plugin initialization |
+
