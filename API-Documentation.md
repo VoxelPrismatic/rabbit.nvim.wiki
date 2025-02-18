@@ -397,6 +397,6 @@ Cleans a listing table to remove any deleted files
 |-|-|-|-|
 | Rabbit | `path_key` | str | These are set from the last `RabbitEnter` event<br><table><tr><th>value</th><th>description</th></tr><tr><td><code>unset</code></td><td>Rabbit has not been called yet</td></tr><tr><td><code>plugin:func</code></td><td>Custom path key <b>function</b> set at the plugin level</td></tr><tr><td><code>plugin:str</code></td><td>Custom path key <b>string</b> set at the plugin level</td></tr><tr><td><code>global:func</code></td><td>Custom path key <b>function</b> set at the global (Rabbit) level</td></tr><tr><td><code>global:str</code></td><td>Custom path key <b>string</b> set at the global (Rabbit) level</td></tr><tr><td><code>fallback</code></td><td>No custom path key function has been set</td></tr></table> |
 | Rabbit | `last_path` | str | The path value from the last `RabbitEnter` event |
-| Rabbit | `path_debug` | str | For developer use only. Rabbit will never touch this. |
+| Rabbit | `path_debug` | str | For developer use only. Rabbit will never touch this. It will be printed underneath, [like so](https://github.com/VoxelPrismatic/rabbit.nvim/wiki/Custom-Path-Key#debugging) |
 | Plugin.sys | `path_key` | bool | If set, then this plugin uses a custom `path_key` function or string.<br>Use with the set.clean function: <code>set.clean(tbl, p.flags.sys.path_key)</code><br><br>*note: this is only set upon plugin initialization |
 
