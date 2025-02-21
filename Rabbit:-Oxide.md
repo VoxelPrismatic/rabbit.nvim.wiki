@@ -30,6 +30,11 @@ require("rabbit").setup({                   ---@type Rabbit.Options
 
 # Changelog
 <ul>
+  <li><details><summary><b>v5</b></summary><ul>
+    <li>Fixed the <code>path_key</code> implementation</li>
+    <li>Switched to tabs</li>
+  </ul></details></li>
+
   <li><details><summary><b>v4a</b></summary><ul>
     <li>A few optimizations to take advantage of new features</li>
   </ul></details</li>
