@@ -1,10 +1,26 @@
 # Description
 
-The ![version shield][shield] Rabbit is a basic listing that allows you to set up a workspace. You can add and remove buffers (not marks), similar to
-[ThePrimeagen/Harpoon][harpoon2]. 
+The ![version shield][shield] Rabbit is a basic listing that allows you to set up a workspace. You can add and remove buffers (not marks), similar to [ThePrimeagen/Harpoon][harpoon2]. 
 
 > [!NOTE]
 > This is simply emulating functionality, and has absolutely nothing to do with Prime's plugin whatsoever.
+
+## Creating collections
+You can create collections of files, eg frequently accessed files in a submodule. By default, you can hit `A` to create a group
+
+## Renaming collections
+When inside a collection, try to delete the first entry (`#up!`). It will prompt you to rename the collection.
+
+## Moving collections
+Like other plugins, you can delete a file or collection, then add it again to move it. 
+Simply go to the parent collection, delete, and add it again. You can even move it in other collections. 
+Keep in mind that you can only have one reference to that collection at a time. That, of course, means that you can't
+add a collection to itself, either.
+
+*When copying/moving a collection, Rabbit will automatically add `+`s to avoid conflicts with existing collections*
+
+## Deleting collections
+Simply hit the delete key while hovering over the collection you want to delete.
 
 <br/><br/>
 
@@ -76,7 +92,17 @@ Also sets the deleted entry as "current file" so you can move it around.
 > **Parameters**<br/>
 > `ln`: integer - Current line number (not bounded)
 
+<details><summary><b>Notes</b></summary>
+
+1. You should double-check when deleting files, as there is a recursive listing which allows the user to create collections. 
+   - Validate your location with `harpoon.listing.paths` and `harpoon.listing.recursive`
+2. Attempt to delete any entries starting with `rabbitmsg://#up!` will ask the user to rename the collection.
+
+
+</details>
+
 <br/><br/>
+
 </details>
 
 <details>
@@ -122,6 +148,26 @@ Selects the current entry. It will open the collection or file.
 
 # Changelog
 <ul>
+  <li><details><summary><b>v5</b></summary><ul>
+    <li>
+      No longer crashes when you accidentally delete the <code>#up!</code> entry
+        <ul><li>Falls back to "something went terribly wrong here"</li></ul>
+    </li>
+    <li>You can no longer delete the <code>#up!</code> entry</li>
+    <li>Attempt to delete the <code>#up!</code> entry will ask for you to rename the group</li>
+    <li>You can no longer put a collection inside itself</li>
+    <li>
+      You can only have one reference to a collection at a time
+      <ul><li>Rabbit will prompt you when a conflict is found</li></ul>
+    </li>
+    <li>Copying/moving two collections with the same name to the same spot will add `+`s to avoid conflicts</li>
+  </ul></details></li>
+
+  <li><details><summary><b>v4</b></summary><ul>
+    <li>Fixed the <code>path_key</code> implementation</li>
+    <li>Switched to tabs</li>
+  </ul></details></li>
+
   <li><details><summary><b>v3b</b></summary><ul>
     <li>Action keys (1-9) now work properly when selecting a collection</li>
   </ul></details></li>
