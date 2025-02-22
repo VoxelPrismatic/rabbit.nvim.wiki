@@ -50,8 +50,10 @@ require("rabbit").setup({                   ---@type Rabbit.Options
 ```
 | field | type | default | description |
 |-|-|-|-|
-| `ignore_opened` | bool | false | If true, this will not list buffers currently open |
-| `path_key` | `str` \| `func():str` | *nil* | Scoped directory, [wiki][path_key] |
+| ignore_opened | bool | false | If true, this will not list buffers currently open |
+| path_key | str <br>\| *fun*()<b>-&gt;</b>str | *nil* | Scoped directory, [wiki][path_key] |
+| conflict_parent | "copy" <br>\| "move" <br>\| "prompt" | "prompt" | Default action when you try to move a collection into itself |
+| conflict_copy | "copy" <br>\| "move" <br>\| "prompt" | "prompt" | Default action when you try to move an existing collection |
 
 [path_key]: https://github.com/VoxelPrismatic/rabbit.nvim/wiki/Custom-Path-Key
 
@@ -68,63 +70,71 @@ local harpoon = require("rabbit").Switch("harpoon")
 ```
 
 <details>
-    <summary>harpoon.func.<b>file_add</b>(...)</summary>
+    <summary><code>harpoon.func.<b>file_add</b>(<i>line</i>)</code></summary>
 
-```lua
-harpoon.func.file_add(ln)
-```
 Adds the current (or last deleted) file at the current cursor position
-> **Parameters**<br/>
-> `ln`: integer - Current line number (not bounded)
+
+<ul><li><details><summary><b>Parameters</b></summary>
+
+| param | type | description |
+|-|-|-|
+| line | integer | Current line number (not bounded) |
+
+</details></li></ul>
 
 <br/><br/>
 </details>
 
 <details>
-    <summary>harpoon.func.<b>file_del</b>(...)</summary>
+    <summary><code>harpoon.func.<b>file_del</b>(<i>line</i>)</code></summary>
 
 
-```lua
-harpoon.func.file_del(ln)
-```
 Deletes the file at the current cursor position. <br/>
 Also sets the deleted entry as "current file" so you can move it around.
-> **Parameters**<br/>
-> `ln`: integer - Current line number (not bounded)
 
-<details><summary><b>Notes</b></summary>
+<ul>
+  <li><details><summary><b>Parameters</b></summary>
+
+| param | type | description |
+|-|-|-|
+| line | integer | Current line number (not bounded)
+
+</details></li>
+
+  <li><details><summary><b>Notes</b></summary>
 
 1. You should double-check when deleting files, as there is a recursive listing which allows the user to create collections. 
    - Validate your location with `harpoon.listing.paths` and `harpoon.listing.recursive`
 2. Attempt to delete any entries starting with `rabbitmsg://#up!` will ask the user to rename the collection.
 
 
-</details>
+</details></li></ul>
 
 <br/><br/>
 
 </details>
 
 <details>
-    <summary>harpoon.func.<b>group</b>(...)</summary>
+    <summary><code>harpoon.func.<b>group</b>(<i>line</i>)</code></summary>
 
-```lua
-harpoon.func.group(ln)
-```
 Creates a new collection at the current cursor position. Also asks the user for the collection name.<br/>
 *If you delete a collection, fear not! `file_del` and `file_add` manages this too.
-> **Parameters**<br/>
-> `ln`: integer - Current line number (not bounded)
+
+
+<ul><li><details><summary><b>Parameters</b></summary>
+
+| param | type | description |
+|-|-|-|
+| line | integer | Current line number (not bounded) |
+
+</details></li></ul>
 
 <br/><br/>
 </details>
 
 <details>
-    <summary>harpoon.func.<b>group_up</b>()</summary>
+    <summary><code>harpoon.func.<b>group_up</b>()</code></summary>
 
-```lua
-harpoon.func.group_up()
-```
 Moves to the parent collection, if applicable.<br/>
 *Use `#harpoon.listing.paths > 0` to check if harpoon is in a collection*
 
@@ -132,14 +142,17 @@ Moves to the parent collection, if applicable.<br/>
 </details>
 
 <details>
-    <summary>harpoon.func.<b>select</b>(...)</summary>
+    <summary><code>harpoon.func.<b>select</b>(<i>line</i>)</code></summary>
 
-```lua
-harpoon.func.select(ln)
-```
 Selects the current entry. It will open the collection or file.
-> **Parameters**<br/>
-> `ln`: integer - Current line number (not bounded)
+
+<ul><li><details><summary><b>Parameters</b></summary>
+
+| param | type | description |
+|-|-|-|
+| line | integer | Current line number (not bounded) |
+
+</details></li></ul>
 
 <br/><br/>
 </details>
@@ -160,7 +173,9 @@ Selects the current entry. It will open the collection or file.
       You can only have one reference to a collection at a time
       <ul><li>Rabbit will prompt you when a conflict is found</li></ul>
     </li>
-    <li>Copying/moving two collections with the same name to the same spot will add `+`s to avoid conflicts</li>
+    <li>Copying/moving two collections with the same name to the same spot will add <code>+</code>s to avoid conflicts</li>
+    <li>Uses the new Menu and Warn APIs</li>
+    <li>Default actions for conflicts to bypass the menu</li>
   </ul></details></li>
 
   <li><details><summary><b>v4</b></summary><ul>
