@@ -1,5 +1,5 @@
 > [!NOTE]
-> All typing information is in the [luadoc](/voxelprismatic/rabbit.nvim/tree/main/lua/rabbit/luadoc) folder
+> All typing information is in the [luadoc](/voxelprismatic/rabbit.nvim/tree/master/lua/rabbit/luadoc) folder
 
 > [!WARNING]
 > You should only call `rabbit.attach(...)` **after** you run `rabbit.setup(...)`
