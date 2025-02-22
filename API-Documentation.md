@@ -1,3 +1,8 @@
+[Rabbit.Instance]: https://github.com/VoxelPrismatic/rabbit.nvim/blob/master/lua/rabbit/luadoc/init.lua#L12
+[Rabbit.Screen.Spec]: https://github.com/VoxelPrismatic/rabbit.nvim/blob/master/lua/rabbit/luadoc/screen.lua#L15
+
+<blockquote alert="note">hi</blockquote>
+
 > [!NOTE]
 > All typing information is in the [luadoc](/voxelprismatic/rabbit.nvim/tree/main/lua/rabbit/luadoc) folder
 
@@ -8,15 +13,22 @@ local rabbit = require("rabbit")
 ```
 
 ## Basic Interface
-<details>
-  <summary>rabbit.<b>Window</b>(...)</summary>
+<details><summary>rabbit.<b>Window</b>(...)</summary>
 
-```lua 
-rabbit.Window(mode)
+```lua
+rabbit.Window(plugin)
 ```
+
 Closes Rabbit if it's open. Opens Rabbit if it's closed.
-> **Parameters**<br/>
-> `mode`: string - Plugin name
+
+<ul>
+  <li><details><summary><b>Parameters</b></summary>
+
+| param | type | description |
+|-|-|-|
+| plugin | string | Plugin name |
+
+</details></li></ul>
 
 <br/><br/>
 </details>
@@ -25,20 +37,33 @@ Closes Rabbit if it's open. Opens Rabbit if it's closed.
   <summary>rabbit.<b>Switch</b>(...)</summary>
 
 ```lua
-rabbit.Switch(mode)
+rabbit.Switch(plugin)
 ```
 Always opens Rabbit to a particular plugin
-> **Parameters**<br/>
-> `mode`: string - Plugin name
->
-> **Returns**<br/>
-> `Rabbit.Instance` - For chaining
+
+<ul>
+  <li><details><summary><b>Parameters</b></summary>
+
+| param | type | description |
+|-|-|-|
+| plugin | string | Plugin name |
+
+</details></li>
+
+  <li><details><summary><b>Returns</b></summary>
+
+| idx | type | description |
+|-|-|-|
+| - | [Rabbit.Instance][Rabbit.Instance] | For chaining |
 
 Example of chaining:
 ```lua
 -- Opens the plugin and immediately selects the first entry
 require("rabbit").Switch(...).func.select(1)
 ```
+
+</details></li>
+</ul>
 
 <br/><br/>
 </details>
@@ -64,8 +89,14 @@ Actually draws contents to the screen
 rabbit.ShowMessage(text)
 ```
 Clears screen, displays text, and handles wrapping
-> **Parameters**<br/>
-> `text`: string - Message to display
+
+<ul><li><details><summary><b>Parameters</b></summary>
+
+| param | type | description |
+|-|-|-|
+| text | string | Message to display |
+
+</details></li></ul>
 
 <br/><br/>
 </details>
@@ -77,13 +108,25 @@ Clears screen, displays text, and handles wrapping
 rabbit.RelPath(source, target)
 ```
 Generates a relative path object for highlighting
-> **Parameters**<br/>
-> `source`: string - Origin file (where *from*)<br/>
-> `target`: string - Destination file (where *to*)
->
-> **Returns**<br/>
-> `_.dir` - Directory portion; automatically shortened to fit on screen<br/>
-> `_.name` - File name portion; unchanged
+
+<ul>
+  <li><details><summary><b>Parameters</b></summary>
+
+| param | type | description |
+|-|-|-|
+| source | string | Origin file (where *from*) |
+| target | string | Destination file (where *to*) |
+
+</details></li>
+
+  <li><details><summary><b>Returns</b></summary>
+
+| key | type | description |
+|-|-|-|
+| dir | string | Directory portion; automatically shortened to fit on screen |
+| name | string | File name portion; unchanged |
+
+</details></li></ul>
 
 <br/><br/>
 </details>
@@ -92,12 +135,18 @@ Generates a relative path object for highlighting
   <summary>rabbit.<b>Legend</b>(...)</summary>
 
 ```lua
-rabbit.Legend(mode, line)
+rabbit.Legend(plugin, line)
 ```
 Sets keybinds and draws keymap legend for quick reference
-> **Parameters**<br/>
-> `mode`: *?* string - Plugin name<br/>
-> `line`: *?* integer - Which line to start drawing on
+
+<ul><li><details><summary><b>Parameters</b></summary>
+
+| param | type | description |
+|-|-|-|
+| plugin | string? | Plugin name |
+| line | integer? | Which line to start drawing on |
+
+</details></li></ul>
 
 <br/><br/>
 </details>
@@ -106,18 +155,30 @@ Sets keybinds and draws keymap legend for quick reference
   <summary>rabbit.<b>MakeBuf</b>(...)</summary>
 
 ```lua
-rabbit.MakeBuf(mode)
+rabbit.MakeBuf(plugin)
 ```
 Creates the buffer and stores context for drawing. Also calls the `RabbitEnter` event.
-> **Parameters**<br/>
-> `mode`: string - Plugin name
->
-> **Returns**<br/>
-> `_.nr`: integer - Buffer ID<br/>
-> `_.w`: integer - Finalized window width<br/>
-> `_.h`: integer - Finalized window height<br/>
-> `_.fs`: boolean | Spec - Empty line if full screen; `false` if windowed<br/>
-> `_.pos`: integer - Column the cursor should land in
+
+<ul>
+  <li><details><summary><b>Parameters</b></summary>
+
+| param | type | description |
+|-|-|-|
+| plugin | string | Plugin name |
+
+</details></li>
+
+  <li><details><summary><b>Returns</b></summary>
+
+| key | type | description |
+|-|-|-|
+| nr | integer | Buffer ID |
+| w | integer | Finalized window width |
+| h | integer | Finalized window height |
+| fs | boolean <br>\| [Rabbit.Screen.Spec][Rabbit.Screen.Spec] | `false` if windowed<br>Spec: empty line if full screen |
+| pos | integer | Column the cursor should land on |
+
+</details></li></ul>
 
 <br/><br/>
 </details>
@@ -266,7 +327,7 @@ local input = require("rabbit.input")
 ```lua
 input.prompt(title, callback, check)
 ```
-Finds the first index of an entry in the table
+Provides a textbox input
 > **Parameters**<br/>
 > `title`: string - The question/prompt input<br/>
 > `callback`: fun(str) - Callback for when the input is accepted. The parameter is the input string<br/>
@@ -275,6 +336,19 @@ Finds the first index of an entry in the table
 <br/><br/>
 </details>
 
+## Choices
+<details>
+  <summary>input.<b>menu</b>(...)</summary>
+
+```lua
+input.menu(title, description, default, finally, entries)
+```
+Creates a menu in which the user can select from multiple options
+
+to be completed
+
+<br><br>
+</details>
 <br><br>
 
 <hr>
