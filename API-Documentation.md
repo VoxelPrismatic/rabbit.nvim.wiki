@@ -1,8 +1,6 @@
 [Rabbit.Instance]: https://github.com/VoxelPrismatic/rabbit.nvim/blob/master/lua/rabbit/luadoc/init.lua#L12
 [Rabbit.Screen.Spec]: https://github.com/VoxelPrismatic/rabbit.nvim/blob/master/lua/rabbit/luadoc/screen.lua#L15
 
-<blockquote alert="note">hi</blockquote>
-
 > [!NOTE]
 > All typing information is in the [luadoc](/voxelprismatic/rabbit.nvim/tree/main/lua/rabbit/luadoc) folder
 
