@@ -11,11 +11,7 @@ local rabbit = require("rabbit")
 ```
 
 ## Basic Interface
-<details><summary>rabbit.<b>Window</b>(...)</summary>
-
-```lua
-rabbit.Window(plugin)
-```
+<details><summary><code>rabbit.<b>Window</b>(<i>plugin</i>)</code></summary>
 
 Closes Rabbit if it's open. Opens Rabbit if it's closed.
 
@@ -32,11 +28,8 @@ Closes Rabbit if it's open. Opens Rabbit if it's closed.
 </details>
 
 <details>
-  <summary>rabbit.<b>Switch</b>(...)</summary>
+  <summary><code>rabbit.<b>Switch</b>(<i>plugin</i>)</code></summary>
 
-```lua
-rabbit.Switch(plugin)
-```
 Always opens Rabbit to a particular plugin
 
 <ul>
@@ -67,11 +60,8 @@ require("rabbit").Switch(...).func.select(1)
 </details>
 
 <details>
-  <summary>rabbit.<b>Redraw</b>()</summary>
+  <summary><code>rabbit.<b>Redraw</b>()</code></summary>
 
-```lua
-rabbit.Redraw()
-```
 Actually draws contents to the screen
 
 <br/><br/>
@@ -81,11 +71,8 @@ Actually draws contents to the screen
 
 ## Drawing Routine
 <details>
-  <summary>rabbit.<b>ShowMessage</b>(...)</summary>
+  <summary><code>rabbit.<b>ShowMessage</b>(<i>text</i>)</code></summary>
 
-```lua
-rabbit.ShowMessage(text)
-```
 Clears screen, displays text, and handles wrapping
 
 <ul><li><details><summary><b>Parameters</b></summary>
@@ -100,11 +87,8 @@ Clears screen, displays text, and handles wrapping
 </details>
 
 <details>
-  <summary>rabbit.<b>RelPath</b>(...)</summary>
+  <summary><code>rabbit.<b>RelPath</b>(<i>source</i>, <i>target</i>)</code></summary>
 
-```lua
-rabbit.RelPath(source, target)
-```
 Generates a relative path object for highlighting
 
 <ul>
@@ -130,11 +114,8 @@ Generates a relative path object for highlighting
 </details>
 
 <details>
-  <summary>rabbit.<b>Legend</b>(...)</summary>
+  <summary><code>rabbit.<b>Legend</b>(<i>plugin</i>, <i>line</i>)</code></summary>
 
-```lua
-rabbit.Legend(plugin, line)
-```
 Sets keybinds and draws keymap legend for quick reference
 
 <ul><li><details><summary><b>Parameters</b></summary>
@@ -150,11 +131,8 @@ Sets keybinds and draws keymap legend for quick reference
 </details>
 
 <details>
-  <summary>rabbit.<b>MakeBuf</b>(...)</summary>
+  <summary><code>rabbit.<b>MakeBuf</b>(<i>plugin</i>)</code></summary>
 
-```lua
-rabbit.MakeBuf(plugin)
-```
 Creates the buffer and stores context for drawing. Also calls the `RabbitEnter` event.
 
 <ul>
@@ -168,13 +146,15 @@ Creates the buffer and stores context for drawing. Also calls the `RabbitEnter` 
 
   <li><details><summary><b>Returns</b></summary>
 
-| key | type | description |
-|-|-|-|
-| nr | integer | Buffer ID |
-| w | integer | Finalized window width |
-| h | integer | Finalized window height |
-| fs | boolean <br>\| [Rabbit.Screen.Spec][Rabbit.Screen.Spec] | `false` if windowed<br>Spec: empty line if full screen |
-| pos | integer | Column the cursor should land on |
+<table>
+  <tr><th>key</th><th>type</th><th>description</th></tr>
+  <tr><td>nr</td><td>integer</td><td>Buffer ID</td></tr>
+  <tr><td>w</td><td>integer</td><td>Calculated window width</td></tr>
+  <tr><td>h</td><td>integer</td><td>Calculated window height</td></tr>
+  <tr><td rowspan="2">fs</td><td><code>false</code></td><td>Rabbit is windowed</td></tr>
+  <tr><td><a href="https://github.com/VoxelPrismatic/rabbit.nvim/blob/master/lua/rabbit/luadoc/screen.lua#L15">Rabbit.Screen.Spec</a></td><td>Empty line</td></tr>
+  <tr><td>pos</td><td>integer</td><td>Column the cursor should land on</td></tr>
+</table>
 
 </details></li></ul>
 
@@ -182,11 +162,8 @@ Creates the buffer and stores context for drawing. Also calls the `RabbitEnter` 
 </details>
 
 <details>
-  <summary>rabbit.<b>BufHighlight</b>()</summary>
+  <summary><code>rabbit.<b>BufHighlight</b>()</code></summary>
 
-```lua
-rabbit.BufHighlight()
-```
 Simply highlights the cursor's current line, if the position is a valid selection
 
 <br/><br/>
@@ -196,35 +173,38 @@ Simply highlights the cursor's current line, if the position is a valid selectio
 
 ## Plugins & Setup
 <details>
-  <summary>rabbit.<b>setup</b>(...)</summary>
+  <summary><code>rabbit.<b>setup</b>(<i>opts</i>)</code></summary>
 
-```lua
-rabbit.setup(opts)
-```
 Sets up configuration and loads selected plugins
-> **Parameters**<br/>
-> `opts`: *#* Rabbit.Options - Options table<br/>
-> `opts`: *#* string - Keybind to open Rabbit
+
+<ul><li><details><summary><b>Parameters</b></summary>
+<table>
+  <tr><th>param</th><th>type</th><th>description</th></tr>
+  <tr><td rowspan="2">opts</td><td><a href="https://github.com/VoxelPrismatic/rabbit.nvim?tab=readme-ov-file#rabbitoptions">Rabbit.Options</td><td>Options</td></tr>
+  <tr><td>string</td><td>Keybind to open rabbit</td></tr>
+</table>
+</details></li></ul>
 
 <br/><br/>
 </details>
 
 <details>
-  <summary>rabbit.<b>attach</b>(...)</summary>
+  <summary><code>rabbit.<b>attach</b>(<i>plugin</i>, <i>default</i>)</code></summary>
 
-```lua
-rabbit.attach(plugin, default)
-```
 Attaches a plugin to Rabbit. 
 
 > **NOTICE**
 > 1. Plugins should never share a name
 > 2. Plugins should never bind an autocmd
 
-> **Parameters**<br/>
-> `plugin`: *#* string - Builtin plugin name<br/>
-> `plugin`: *#* Rabbit.Plugin - Custom plugin table<br>
-> `default`: boolean? - If true, this will be the new default plugin (plugin that's opened first)
+<ul><li><details><summary><b>Parameters</b></summary>
+<table>
+  <tr><th>param</th><th>type</th><th>description</th></tr>
+  <tr><td rowspan="2">plugin</td><td>string</td><td>Built-in plugin name<br><i>(harpoon, oxide, reopen, history)</i></td></tr>
+  <tr><td><a href="https://github.com/VoxelPrismatic/rabbit.nvim/wiki/Custom-Plugin#rabbit-plugin-spec">Rabbit.Plugin</a></td><td>Custom plugin</td></tr>
+  <tr><td>default</td><td>boolean?</td><td>If true, this will be the new default plugin (the one that's opened first)</td></tr>
+</table>
+</details></li></ul>
 
 <br/><br/>
 </details>
