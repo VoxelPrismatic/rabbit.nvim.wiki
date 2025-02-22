@@ -122,8 +122,8 @@ Sets keybinds and draws keymap legend for quick reference
 
 | param | type | description |
 |-|-|-|
-| plugin | string? | Plugin name |
-| line | integer? | Which line to start drawing on |
+| plugin <i><sup title="optional">?</sup></i> | string | Plugin name |
+| line <i><sup title="optional">?</sup></i> | integer | Which line to start drawing on |
 
 </details></li></ul>
 
@@ -202,7 +202,7 @@ Attaches a plugin to Rabbit.
   <tr><th>param</th><th>type</th><th>description</th></tr>
   <tr><td rowspan="2">plugin</td><td>string</td><td>Built-in plugin name<br><i>(harpoon, oxide, reopen, history)</i></td></tr>
   <tr><td><a href="https://github.com/VoxelPrismatic/rabbit.nvim/wiki/Custom-Plugin#rabbit-plugin-spec">Rabbit.Plugin</a></td><td>Custom plugin</td></tr>
-  <tr><td>default</td><td>boolean?</td><td>If true, this will be the new default plugin (the one that's opened first)</td></tr>
+  <tr><td>default <i><sup title="optional">?</sup></i></td><td>boolean</td><td>If true, this will be the new default plugin (the one that's opened first)</td></tr>
 </table>
 </details></li></ul>
 
@@ -309,16 +309,19 @@ local input = require("rabbit.input")
 ```
 ## Free input
 <details>
-  <summary>input.<b>prompt</b>(...)</summary>
+  <summary><code>input.<b>prompt</b>(<i>title</i>, <i>callback</i>, <i>check</i>)</code></summary>
 
-```lua
-input.prompt(title, callback, check)
-```
-Provides a textbox input
-> **Parameters**<br/>
-> `title`: string - The question/prompt input<br/>
-> `callback`: fun(str) - Callback for when the input is accepted. The parameter is the input string<br/>
-> `check`: *?* fun(str): bool - Check function to verify input. Returns `false` on invalid input
+Provides a text-box input
+
+<ul><li><details><summary><b>Parameters</b></summary>
+
+| param | type | description |
+|-|-|-|
+| title | string | The question/prompt input |
+| callback | *fun*(str) | Callback for when the input is accepted<br>The parameter is the user's input string |
+| check <i><sup title="optional">?</sup></i> | *fun*(str)<b>-&gt;</b>bool | Check function to validate user input.<br>Returns `false` when input is invalid |
+
+</details></li></ul>
 
 <br/><br/>
 </details>
@@ -348,52 +351,72 @@ local set = require("rabbit.plugins.util")
 ```
 ## Set/Array
 <details>
-  <summary>set.<b>index</b>(...)</summary>
+  <summary><code>set.<b>index</b>(<i>tbl</i>, <i>elem</i>)</code></summary>
 
-```lua
-set.index(t, e)
-```
 Finds the first index of an entry in the table
-> **Parameters**<br/>
-> `t`: table\<int, E\> - The "array" of elements<br/>
-> `e`: E - The element to locate
->
-> **Returns**<br/>
-> `integer` - The index of the entry
-> `nil` - When the entry was not found
+
+<ul>
+  <li><details><summary><b>Parameters</b></summary>
+
+| param | type | description |
+|-|-|-|
+| tbl | { [int] : 🇪 } | The array of elements |
+| elem | 🇪 | The element to remove |
+
+</details></li>
+
+  <li><details><summary><b>Returns</b></summary>
+
+<table>
+  <tr><th>idx</th><th>type</th><th>description</th></tr>
+  <tr><td rowspan="2">-</td><td>integer</td><td>The index of the entry</td></tr>
+  <tr><td>nil</td><td>The entry was not found</td></tr>
+</table>
+
+</details></li></ul>
 
 <br/><br/>
 </details>
 
 <details>
-  <summary>set.<b>sub</b>(...)</summary>
+  <summary><code>set.<b>sub</b>(<i>tbl</i>, <i>elem</i>)</code></summary>
 
-```lua
-set.sub(t, e)
-```
 Removes all instances of an entry in the table
-> **Parameters**<br/>
-> `t`: table\<int, E\> - The "array" of elements<br/>
-> `e`: E - The element to remove
->
-> **Returns**<br/>
-> `boolean` - Whether or not anything was removed
+
+<ul>
+  <li><details><summary><b>Parameters</b></summary>
+
+| param | type | description |
+|-|-|-|
+| tbl | { [int] : 🇪 } | The array of elements |
+| elem | 🇪 | The element to remove |
+
+</details></li>
+
+  <li><details><summary><b>Returns</b></summary>
+
+| idx | type | description |
+|-|-|-|
+| - | boolean | Whether anything was removed |
+
+</details></li></ul>
 
 <br/><br/>
 </details>
 
 <details>
-  <summary>set.<b>add</b>(...)</summary>
+  <summary><code>set.<b>add</b>(<i>tbl</i>, <i>elem</i>)</code></summary>
 
-```lua
-set.add(t, e)
-```
-Removes all instances of an entry in the table, and adds a new one
-as the first element
-> **Parameters**<br/>
-> `t`: table\<int, E\> - The "array" of elements<br/>
-> `e`: E - The element to add
+Removes all instances of an entry in the table, and adds a new one as the first element
 
+<ul><li><details><summary><b>Parameters</b></summary>
+
+| param | type | description |
+|-|-|-|
+| tbl | { [int] : 🇪 } | The array of elements |
+| elem | 🇪 | The element to add |
+
+</details></li></ul>
 <br/><br/>
 </details>
 
@@ -462,7 +485,7 @@ Cleans a listing table to remove any deleted files & folders
   <tr><th>param</th><th>type</th><th>description</th></tr>
   <tr><td rowspan="2">tbl</td><td>{ [int] : str }</td><td>An array of file names</td></tr>
   <tr><td>{ [str] : any }</td><td>A dictionary of { [filename] : any } objects</td></tr>
-  <tr><td>only_children</td><td>boolean?</td><td>If true, the first set of keys will NOT be touched. Useful for custom path_key functions</td></tr>
+  <tr><td>only_children <i><sup title="optional">?</sup></i></td><td>boolean</td><td>If true, the first set of keys will NOT be touched. Useful for custom path_key functions</td></tr>
 </table>
 </details></li>
 
