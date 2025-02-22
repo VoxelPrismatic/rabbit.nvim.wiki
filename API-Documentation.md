@@ -1,8 +1,14 @@
 [Rabbit.Instance]: https://github.com/VoxelPrismatic/rabbit.nvim/blob/master/lua/rabbit/luadoc/init.lua#L12
 [Rabbit.Screen.Spec]: https://github.com/VoxelPrismatic/rabbit.nvim/blob/master/lua/rabbit/luadoc/screen.lua#L15
+[Rabbit.Input.Menu.Entry]: https://github.com/VoxelPrismatic/rabbit.nvim/blob/master/lua/rabbit/luadoc/screen.lua#L36
+[path_key]: https://github.com/VoxelPrismatic/rabbit.nvim/wiki/Custom-Path-Key
+[NvimEvent]: https://github.com/VoxelPrismatic/rabbit.nvim/blob/master/lua/rabbit/luadoc/nvim.lua#L25
+[luadoc]: https://github.com/voxelprismatic/rabbit.nvim/tree/main/lua/rabbit/luadoc
+[Rabbit.Plugin]: https://github.com/VoxelPrismatic/rabbit.nvim/wiki/Custom-Plugin#rabbit-plugin-spec
+[Rabbit.Options]: https://github.com/VoxelPrismatic/rabbit.nvim?tab=readme-ov-file#rabbitoptions
 
 > [!NOTE]
-> All typing information is in the [luadoc](/voxelprismatic/rabbit.nvim/tree/main/lua/rabbit/luadoc) folder
+> All typing information is in the [luadoc][luadoc] folder
 
 # Rabbit API
 ```lua
@@ -152,7 +158,11 @@ Creates the buffer and stores context for drawing. Also calls the `RabbitEnter` 
   <tr><td>w</td><td>integer</td><td>Calculated window width</td></tr>
   <tr><td>h</td><td>integer</td><td>Calculated window height</td></tr>
   <tr><td rowspan="2">fs</td><td><code>false</code></td><td>Rabbit is windowed</td></tr>
-  <tr><td><a href="https://github.com/VoxelPrismatic/rabbit.nvim/blob/master/lua/rabbit/luadoc/screen.lua#L15">Rabbit.Screen.Spec</a></td><td>Empty line</td></tr>
+  <tr><td>
+
+[Rabbit.Screen.Spec][Rabbit.Screen.Spec]
+
+</td><td>Empty line</td></tr>
   <tr><td>pos</td><td>integer</td><td>Column the cursor should land on</td></tr>
 </table>
 
@@ -180,7 +190,11 @@ Sets up configuration and loads selected plugins
 <ul><li><details><summary><b>Parameters</b></summary>
 <table>
   <tr><th>param</th><th>type</th><th>description</th></tr>
-  <tr><td rowspan="2">opts</td><td><a href="https://github.com/VoxelPrismatic/rabbit.nvim?tab=readme-ov-file#rabbitoptions">Rabbit.Options</td><td>Options</td></tr>
+  <tr><td rowspan="2">opts</td><td>
+
+[Rabbit.Options][Rabbit.Options]
+
+</td><td>Options</td></tr>
   <tr><td>string</td><td>Keybind to open rabbit</td></tr>
 </table>
 </details></li></ul>
@@ -201,7 +215,11 @@ Attaches a plugin to Rabbit.
 <table>
   <tr><th>param</th><th>type</th><th>description</th></tr>
   <tr><td rowspan="2">plugin</td><td>string</td><td>Built-in plugin name<br><i>(harpoon, oxide, reopen, history)</i></td></tr>
-  <tr><td><a href="https://github.com/VoxelPrismatic/rabbit.nvim/wiki/Custom-Plugin#rabbit-plugin-spec">Rabbit.Plugin</a></td><td>Custom plugin</td></tr>
+  <tr><td>
+
+[Rabbit.Plugin][Rabbit.Plugin]
+
+</td><td>Custom plugin</td></tr>
   <tr><td>default <i><sup title="optional">?</sup></i></td><td>boolean</td><td>If true, this will be the new default plugin (the one that's opened first)</td></tr>
 </table>
 </details></li></ul>
@@ -235,15 +253,17 @@ Creates a persistent memory file and returns the filepath
 </details>
 
 <details>
-    <summary>rabbit.func<b>[...]</b></summary>
+    <summary><code>rabbit.func<b>[...]</b></code></summary>
 
 Each plugin has its own implementation of these functions. The only default ones are the following:
 - rabbit.func.**select**(ln)
   - Selects the current entry
 - rabbit.func.**close**()
   - Closes the Rabbit window
-> **Parameters:**<br/>
-> `ln`: integer - The current line number (not bounded)
+
+| param | type | description |
+|-|-|-|
+| ln | integer | The current line number (not bounded) |
 
 **IMPORTANT:** Double-check the plugin-specific API documentation, as it may override the default functionality.
 For example, `harpoon.func.select(...)` will check if the current entry is a collection. If not, it will revert to the default `rabbit.func.select(...)`
@@ -255,44 +275,57 @@ For example, `harpoon.func.select(...)` will check if the current entry is a col
 
 ## Event Propagation
 <details>
-  <summary>rabbit.<b>autocmd</b>(...)</summary>
+  <summary><code>rabbit.<b>autocmd</b>(<i>evt</i>)</code></summary>
 
-```lua
-rabbit.autocmd(evt)
-```
 Propagates an event to all plugins
-> **Parameters**<br/>
-> `evt`: NvimEvent - The event to propagate
+
+<ul><li><details><summary><b>Parameters</b></summary>
+
+| param | type | description |
+|-|-|-|
+| evt | [NvimEvent][NvimEvent] | The event to propagate |
+
+</details></li></ul>
+<br/><br/>
+</details>
+
+<details>
+  <summary><code>rabbit.<b>ensure_listing</b>(<i>winid</i>)</code></summary>
+
+Creates an associated listing for a particular window in all plugins, so the plugin doesn't have to do it manually.
+
+<ul><li><details><summary><b>Parameters</b></summary>
+
+| param | type | description |
+|-|-|-|
+| winid | integer | Window ID |
+
+</details></li></ul>
 
 <br/><br/>
 </details>
 
 <details>
-  <summary>rabbit.<b>ensure_listing</b>(...)</summary>
+  <summary><code>rabbit.<b>path_key</b>(<i>plugin</i>)</code></summary>
 
-```lua
-rabbit.ensure_listing(winid)
-```
-Creates an associated listing for a particular window in all plugins, so
-the plugin doesn't have to do it manually.
-> **Parameters**<br/>
-> `winid`: integer - Window ID
+Returns the [path key][path_key] that the plugin will use.
 
-<br/><br/>
-</details>
+<ul>
+  <li><details><summary><b>Parameters</b></summary>
 
-<details>
-  <summary>rabbit.<b>path_key</b>(...)</summary>
+| param | type | description |
+|-|-|-|
+| plugin <i><sup title="optional">?</sup></i> | [Rabbit.Plugin][Rabbit.Plugin] | The target plugin. Falls back to `rabbit.ctx.plugin` |
 
-```lua
-rabbit.path_key(plugin)
-```
-Returns the [path key](https://github.com/VoxelPrismatic/rabbit.nvim/wiki/Custom-Path-Key) that the plugin will use.
-> **Parameters**<br>
-> `plugin`: Rabbit.Plugin? - The target plugin. If `nil`, it will fallback to `rabbit.ctx.plugin`
->
-> **Returns**<br>
-> `string` - The filepath
+</details></li>
+
+  <li><details><summary><b>Returns</b></summary>
+
+| idx | type | description |
+|-|-|-|
+| - | string | The resulting path_key |
+
+</details></li></ul>
 
 <br><br>
 </details>
@@ -313,6 +346,8 @@ local input = require("rabbit.input")
 
 Provides a text-box input
 
+![image](https://github.com/user-attachments/assets/6a36d521-a6ff-4aea-8685-84c8f3c87b70)
+
 <ul><li><details><summary><b>Parameters</b></summary>
 
 | param | type | description |
@@ -326,19 +361,54 @@ Provides a text-box input
 <br/><br/>
 </details>
 
+<br><br>
+
 ## Choices
 <details>
-  <summary>input.<b>menu</b>(...)</summary>
+  <summary><code>input.<b>menu</b>(<i>title</i>, <i>desc</i>, <i>default</i>, <i>finally</i>, <i>entries</i>)</code></summary>
 
-```lua
-input.menu(title, description, default, finally, entries)
-```
 Creates a menu in which the user can select from multiple options
 
-to be completed
+![image](https://github.com/user-attachments/assets/9adcd926-aee4-48e5-b1aa-40aebe5fb4c2)
+
+<ul>
+  <li><details><summary><b>Parameters</b></summary>
+
+| param | type | description |
+|-|-|-|
+| title | string | Window title |
+| desc <i><sup title="optional">?</sup></i> | string | Description. Usually extra context about the popup |
+| default <i><sup title="optional">?</sup></i> | string | If matched, then the entry's callback is run without the menu ever being shown.<br>This is useful for user's default actions |
+| finally <i><sup title="optional">?</sup></i> | *fun*() | A callback for when the menu is closed for any reason |
+| entries | [Rabbit.Input.Menu.Entry][Rabbit.Input.Menu.Entry]\[\] | A list of menu entries |
+
+</details></li></ul>
 
 <br><br>
 </details>
+
+<br><br>
+
+## Popup
+
+<details><summary><code>input.<b>warn</b>(<i>title</i>, <i>msg</i>, <i>color</i>)</code></summary>
+
+Shows a popup to the user. The popup is closed upon any interaction.
+
+![image](https://github.com/user-attachments/assets/104c9abc-3b9d-4bb7-9dec-5ae82d8b18d7)
+
+<ul><li><details><summary><b>Parameters</b></summary>
+
+| param | type | description |
+|-|-|-|
+| title | string | Message box title |
+| msg | string | Actual content message |
+| color <i><sup title="optional">?</sup></i> | string | Border color highlight group |
+
+</details></li></ul>
+
+</details>
+
 <br><br>
 
 <hr>
