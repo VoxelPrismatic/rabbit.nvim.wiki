@@ -3,7 +3,7 @@
 [Rabbit.Input.Menu.Entry]: https://github.com/VoxelPrismatic/rabbit.nvim/blob/master/lua/rabbit/luadoc/screen.lua#L36
 [path_key]: https://github.com/VoxelPrismatic/rabbit.nvim/wiki/Custom-Path-Key
 [NvimEvent]: https://github.com/VoxelPrismatic/rabbit.nvim/blob/master/lua/rabbit/luadoc/nvim.lua#L25
-[luadoc]: https://github.com/voxelprismatic/rabbit.nvim/tree/main/lua/rabbit/luadoc
+[luadoc]: https://github.com/voxelprismatic/rabbit.nvim/tree/master/lua/rabbit/luadoc
 [Rabbit.Plugin]: https://github.com/VoxelPrismatic/rabbit.nvim/wiki/Custom-Plugin#rabbit-plugin-spec
 [Rabbit.Options]: https://github.com/VoxelPrismatic/rabbit.nvim?tab=readme-ov-file#rabbitoptions
 
