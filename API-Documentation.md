@@ -210,17 +210,26 @@ Attaches a plugin to Rabbit.
 </details>
 
 <details>
-  <summary>rabbit.<b>make_mem</b>(...)</summary>
+  <summary><code>rabbit.<b>make_mem</b>(<i>name</i>)</code></summary>
 
-```lua
-rabbit.make_mem(name)
-```
 Creates a persistent memory file and returns the filepath
-> **Parameters**<br/>
-> `name`: string - Generally, should be the plugin name
->
-> **Returns**<br/>
-> `string` - The filepath
+
+<ul>
+  <li><details><summary><b>Parameters</b></summary>
+
+| param | type | description |
+|-|-|-|
+| name | string | File name, generally the plugin name |
+
+</details></li>
+
+  <li><details><summary><b>Returns</b></summary>
+
+| idx | type | description |
+|-|-|-|
+| - | string | The real file path |
+
+</details></li></ul>
 
 <br/><br/>
 </details>
@@ -392,52 +401,78 @@ as the first element
 
 ## Files & Memory
 <details>
-  <summary>set.<b>read</b>(...)</summary>
+  <summary><code>set.<b>read</b>(<i>name</i>)</code></summary>
 
-```lua
-set.read(s)
-```
 Reads a JSON file and returns the table; returns an empty table if the file doesn't exist
-> **Parameters**<br/>
-> `s`: string - The filename to load
->
-> **Returns**<br/>
-> `table` - The parsed JSON object
+
+<ul>
+  <li><details><summary><b>Parameters</b></summary>
+
+| param | type | description |
+|-|-|-|
+| name | string | The file name to load |
+
+</details></li>
+
+  <li><details><summary><b>Returns</b></summary>
+
+| idx | type | description |
+|-|-|-|
+| - | table | The parsed JSON object |
+
+</details></li></ul>
 
 <br/><br/>
 </details>
 
 <details>
-  <summary>set.<b>save</b>(...)</summary>
+  <summary><code>set.<b>save</b>(<i>name</i>, <i>tbl</i>)</code></summary>
 
-```lua
-set.save(s, tbl)
-```
 Saves a table to a file as JSON
-> **Parameters**<br/>
-> `s`: string - The filename to write<br/>
-> `tbl`: table - The table to save as JSON
-> 
-> **Returns**<br/>
-> `boolean` - Whether or not the save was successful
+
+<ul>
+  <li><details><summary><b>Parameters</b></summary>
+
+| param | type | description |
+|-|-|-|
+| name | string | File name to write to |
+| tbl | table | The table to save as JSON |
+
+</details></li>
+
+  <li><details><summary><b>Returns</b></summary>
+
+| idx | type | description |
+|-|-|-|
+| - | boolean | Whether or not the save was successful |
+
+</details></li></ul>
 
 <br/><br/>
 </details>
 
 <details>
-  <summary>set.<b>clean</b>(...)</summary>
+  <summary><code>set.<b>clean</b>(<i>tbl</i>, <i>only_children</i>)</code></summary>
 
-```lua
-set.clean(tbl, only_children)
-```
-Cleans a listing table to remove any deleted files
-> **Parameters**<br/>
-> `tbl`: *#* table<int, str> - An array of filenames<br/>
-> `tbl`: *#* table<str, any> - A dictionary of filename:any objects<br>
-> `only_children`: boolean? - If true, then the first set of keys will NOT be touched. Useful for custom path_key functions
->
-> **Returns**<br/>
-> `table` - The cleaned table
+Cleans a listing table to remove any deleted files & folders
+
+<ul>
+  <li><details><summary><b>Parameters</b></summary>
+<table>
+  <tr><th>param</th><th>type</th><th>description</th></tr>
+  <tr><td rowspan="2">tbl</td><td>{ [int] : str }</td><td>An array of file names</td></tr>
+  <tr><td>{ [str] : any }</td><td>A dictionary of { [filename] : any } objects</td></tr>
+  <tr><td>only_children</td><td>boolean?</td><td>If true, the first set of keys will NOT be touched. Useful for custom path_key functions</td></tr>
+</table>
+</details></li>
+
+  <li><details><summary><b>Returns</b></summary>
+
+| idx | type | description |
+|-|-|-|
+| - | table | The cleaned up table |
+
+</details></li></ul>
 
 <br/><br/>
 </details>
