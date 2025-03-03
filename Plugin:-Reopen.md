@@ -18,6 +18,11 @@ Also, when opening a new instance of neovim, Rabbit will ask you if you want to 
 
 # Change Log
 <ul>
+  <li><details><summary><b>v5</b></summary><ul>
+    <li>Fixed hang when opening without any previous buffers being closed</li>
+    <li>Removes directories from the listing</li>
+  </ul></details></li>
+
   <li><details><summary><b>v4</b></summary><ul>
     <li>Fixed the <code>path_key</code> implementation</li>
     <li>Switched to tabs</li>
