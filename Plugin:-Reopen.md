@@ -21,6 +21,7 @@ Also, when opening a new instance of neovim, Rabbit will ask you if you want to 
   <li><details><summary><b>v5</b></summary><ul>
     <li>Fixed hang when opening without any previous buffers being closed</li>
     <li>Removes directories from the listing</li>
+    <li>You can now delete entries</li>
   </ul></details></li>
 
   <li><details><summary><b>v4</b></summary><ul>
