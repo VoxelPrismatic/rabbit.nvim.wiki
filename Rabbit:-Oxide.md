@@ -30,6 +30,12 @@ require("rabbit").setup({                   ---@type Rabbit.Options
 
 # Changelog
 <ul>
+  <li><details><summary><b>v5a</b></summary><ul>
+    <li>No longer hangs when you open it immediately after starting neovim</li>
+    <li>No longer lists directories</li>
+    <li>Now saves properly after deleting, then quitting nvim</li>
+  </ul></details></li>
+
   <li><details><summary><b>v5</b></summary><ul>
     <li>Fixed the <code>path_key</code> implementation</li>
     <li>Switched to tabs</li>
