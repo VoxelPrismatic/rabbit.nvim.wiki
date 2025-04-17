@@ -7,6 +7,10 @@
 [Rabbit.Plugin]: https://github.com/VoxelPrismatic/rabbit.nvim/wiki/Custom-Plugin#rabbit-plugin-spec
 [Rabbit.Options]: https://github.com/VoxelPrismatic/rabbit.nvim?tab=readme-ov-file#rabbitoptions
 
+> [!CAUTION]
+> The following documentation is for the 4.x.x version of Rabbit, available in the `master` branch.
+> This is **NOT** for v5.x.x
+
 > [!NOTE]
 > All typing information is in the [luadoc][luadoc] folder
 
