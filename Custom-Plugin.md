@@ -1,3 +1,7 @@
+> [!CAUTION]
+> The following documentation is for the 4.x.x version of Rabbit, available in the `master` branch.
+> This is **NOT** for v5.x.x
+
 > [!NOTE]
 > All typing information is in the [luadoc](/voxelprismatic/rabbit.nvim/tree/master/lua/rabbit/luadoc) folder
 
