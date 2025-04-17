@@ -1,3 +1,7 @@
+> [!CAUTION]
+> The following documentation is for the 4.x.x version of Rabbit, available in the `master` branch.
+> This is **NOT** for v5.x.x
+
 # Path Keys
 Rabbit allows you to create a custom `path_key` function should you choose to scope your workspace outside of the current directory. Eg, if you always want to parent to the git directory when working in a submodule.
 
