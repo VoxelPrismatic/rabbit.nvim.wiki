@@ -1,3 +1,5 @@
-Welcome to the rabbit.nvim wiki!
+# The Wiki has been deprecated
 
-Thank you for checking this plugin out. I greatly appreciate it, and it helps to keep me going
+There are various `README.md`s throughout the repo. 
+
+(the github editor is trash and i can't edit through neovim)
